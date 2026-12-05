@@ -1,0 +1,5 @@
+import React,{useState} from 'react';
+import {Menu,X} from 'lucide-react';
+import {navigation} from '../data';
+export function Logo(){return <span className="brand"><svg width="48" height="48" viewBox="0 0 50 50" aria-hidden="true"><rect width="50" height="50" rx="10" fill="#0c3566"/><path d="M12 38V12h6l15 19V12h6v26h-6L18 19v19z" fill="white"/><path d="M9 33q14 9 32-3" fill="none" stroke="#66b9ff" strokeWidth="3.5"/></svg><span><strong>NILE</strong><small>TECH & TALENT SOLUTIONS</small></span></span>}
+export default function Header({onContact}){const [open,setOpen]=useState(false);return <><div className="top"><span>Connecting ambitions. Creating possibilities.</span><a href="#contact">Partner with Nile ↗</a></div><header><a href="#home" aria-label="Nile home"><Logo/></a><button className="menu" aria-label="Toggle navigation" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button><nav className={open?'open':''}>{navigation.map(([label,id])=><a key={id} href={'#'+id} onClick={()=>setOpen(false)}>{label}</a>)}<button onClick={()=>{setOpen(false);onContact()}}>Contact us ↗</button></nav></header></>}
